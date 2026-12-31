@@ -1,5 +1,6 @@
 import axios from "axios";
-import React, { createContext, useContext, useEffect, useState } from "react";
+import PropTypes from "prop-types";
+import { createContext, useContext, useEffect, useState } from "react";
 
 export const AuthContext = createContext();
 
@@ -65,4 +66,9 @@ export const AuthProvider = ({ children }) => {
   );
 };
 
+AuthProvider.propTypes = {
+  children: PropTypes.node.isRequired,
+};
+
+// eslint-disable-next-line react-refresh/only-export-components
 export const useAuth = () => useContext(AuthContext);
